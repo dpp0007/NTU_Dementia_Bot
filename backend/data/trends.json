@@ -1,0 +1,208 @@
+{
+  "test_user_123": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 1.0966666666666666e-05
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.00071875
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.0022216833333333335
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.00352715
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.0049143
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.006014483333333333
+      },
+      {
+        "date": "2025-12-13",
+        "score": 75.0,
+        "exercise_count": 1,
+        "session_duration": 0.007098616666666667
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "safety_test_user": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 5.366666666666667e-06
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 2.666666666666667e-06
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "user_hindi": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 4.185e-05
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.002622083333333333
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "user_tamil": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 2.1416666666666664e-05
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.0021890666666666667
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "user_telugu": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 4.716666666666667e-06
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.0020326333333333334
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "user_bengali": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 5.8833333333333335e-06
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.0018933833333333332
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "integration_test_user": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 9.233333333333334e-06
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.0017705833333333332
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 0.00292845
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  },
+  "test_user": {
+    "daily_scores": [
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 1.8333333333333333e-07
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 2.3333333333333333e-07
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 3.1666666666666667e-07
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 6.666666666666667e-07
+      },
+      {
+        "date": "2025-12-13",
+        "score": 0.0,
+        "exercise_count": 0,
+        "session_duration": 4.0000000000000003e-07
+      }
+    ],
+    "weekly_averages": [],
+    "exercise_counts": [],
+    "response_times": []
+  }
+}

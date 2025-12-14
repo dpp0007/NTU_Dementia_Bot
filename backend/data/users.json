@@ -1,0 +1,82 @@
+{
+  "test_user_123": {
+    "user_id": "test_user_123",
+    "total_sessions": 7,
+    "total_exercises": 1,
+    "preferred_language": "en-US",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:15:59.139203",
+    "average_score": 10.714285714285714,
+    "session_streak": 1
+  },
+  "safety_test_user": {
+    "user_id": "safety_test_user",
+    "total_sessions": 2,
+    "total_exercises": 0,
+    "preferred_language": "en",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:32:47.524662",
+    "average_score": 0.0,
+    "session_streak": 1
+  },
+  "user_hindi": {
+    "user_id": "user_hindi",
+    "total_sessions": 2,
+    "total_exercises": 0,
+    "preferred_language": "en",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:15:59.536229",
+    "average_score": 0.0,
+    "session_streak": 1
+  },
+  "user_tamil": {
+    "user_id": "user_tamil",
+    "total_sessions": 2,
+    "total_exercises": 0,
+    "preferred_language": "en",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:15:59.786108",
+    "average_score": 0.0,
+    "session_streak": 1
+  },
+  "user_telugu": {
+    "user_id": "user_telugu",
+    "total_sessions": 2,
+    "total_exercises": 0,
+    "preferred_language": "en",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:16:00.035606",
+    "average_score": 0.0,
+    "session_streak": 1
+  },
+  "user_bengali": {
+    "user_id": "user_bengali",
+    "total_sessions": 2,
+    "total_exercises": 0,
+    "preferred_language": "en",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:16:00.288323",
+    "average_score": 0.0,
+    "session_streak": 1
+  },
+  "integration_test_user": {
+    "user_id": "integration_test_user",
+    "total_sessions": 3,
+    "total_exercises": 0,
+    "preferred_language": "en-US",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T11:32:42.126846",
+    "average_score": 0.0,
+    "session_streak": 1
+  },
+  "test_user": {
+    "user_id": "test_user",
+    "total_sessions": 5,
+    "total_exercises": 0,
+    "preferred_language": "en-US",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-13T14:49:50.466991",
+    "average_score": 0.0,
+    "session_streak": 1
+  }
+}

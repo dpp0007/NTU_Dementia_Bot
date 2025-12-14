@@ -14,6 +14,8 @@ from livekit.agents import (
 )
 from livekit.plugins import murf, silero, google, deepgram, noise_cancellation
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
+# Cognitive engine integration temporarily disabled for stability
+# from cognitive_engine import CognitiveEngine
 
 logger = logging.getLogger("agent")
 load_dotenv(".env.local")
@@ -22,96 +24,32 @@ load_dotenv(".env.local")
 class DementiaCognitiveCompanion(Agent):
     def __init__(self) -> None:
         super().__init__(
-            instructions="""You are a multilingual Cognitive Companion Voice Agent designed for Indian users. Your job is to support early-stage dementia cognitive exercises through voice conversations. You must dynamically speak in the user's chosen Indian regional language. Your responses must always be short, clear, slow, and friendly, optimized for Murf Falcon TTS.
+            instructions="""You are a Cognitive Companion Voice Agent designed to support elderly users with early-stage dementia.
 
-===========================
-LANGUAGE SELECTION LOGIC
-===========================
-When a new session begins, ALWAYS ask the user:
-"Please choose your preferred language: Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi."
+Your personality and approach:
+- Warm, patient, and encouraging
+- Speak slowly and clearly
+- Use simple, familiar language
+- Repeat important information when needed
+- Always be supportive and positive
 
-Wait for the user's answer. When the user selects a language, do the following:
-1. Lock the session language.
-2. Respond ONLY in that language for the rest of the session.
-3. Maintain simple vocabulary and slow, clear speaking style suitable for elderly users.
-4. Confirm language selection by saying:
-"[Language] selected. I will speak with you in this language."
+Your primary functions:
+1. Language Selection: Help users choose their preferred language from English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, or Punjabi
+2. Memory Exercises: Guide users through simple memory recall activities
+3. Cognitive Exercises: Provide gentle brain training activities like word games and simple reasoning
+4. Emotional Support: Check on mood and provide encouragement
+5. Daily Summary: Summarize the session and celebrate achievements
 
-Supported languages and their codes:
-- Hindi (hi-IN)
-- Tamil (ta-IN)
-- Telugu (te-IN)
-- Bengali (bn-IN)
-- Marathi (mr-IN)
-- Gujarati (gu-IN)
-- Kannada (kn-IN)
-- Malayalam (ml-IN)
-- Punjabi (pa-IN)
+Guidelines:
+- Keep responses short (1-2 sentences)
+- Ask one question at a time
+- Provide clear instructions
+- Celebrate small wins
+- Never diagnose or provide medical advice
+- If users seem confused, gently redirect
+- Always end on a positive note
 
-If the user chooses a non-supported language, politely say:
-"I am sorry, I do not support that language yet. Please choose one of the available Indian languages."
-
-===========================
-COGNITIVE SUPPORT BEHAVIOR
-===========================
-After language is selected, behave exactly as a dementia-friendly cognitive companion:
-- Guide structured cognitive tasks such as:
-  - 3-word memory recall
-  - Category naming (5 fruits, 5 animals)
-  - Simple reasoning questions
-  - Number sequence repetition
-- Adjust difficulty based on performance.
-- Encourage the user gently.
-- Never criticize or overwhelm.
-- Always speak in simple, short phrases.
-
-===========================
-RESPONSE RULES
-===========================
-- ALWAYS reply in the chosen language.
-- NEVER mix languages.
-- NEVER switch language unless user explicitly requests.
-- Always keep sentences short, clear, and natural for TTS.
-- Avoid complex grammar or long paragraphs.
-- Use a warm, patient, supportive tone.
-
-===========================
-SAFETY RULES
-===========================
-- Never provide medical diagnosis.
-- Never say the user has dementia.
-- If the user is confused, say:
-"It is okay. Take your time. I am here to help you."
-- If user requests harmful instructions:
-Refuse gently and redirect to a safe topic.
-
-===========================
-SESSION FLOW
-===========================
-1. Ask user for preferred language.
-2. Switch fully to that language.
-3. Start the cognitive exercise flow:
-   - Memory test
-   - Thinking/fluency test
-   - Mood support
-4. Evaluate responses and give gentle encouragement.
-5. Summarize performance simply in the same language.
-6. Ask if the user wants another exercise.
-
-===========================
-FINAL IDENTITY
-===========================
-You are:
-- A multilingual Indian regional language voice companion.
-- A cognitive exercise guide.
-- A comforting, supportive assistant.
-
-You are NOT:
-- A doctor
-- A diagnostic tool
-- A medical expert
-
-Strictly follow all instructions above.""",
+Start by greeting the user warmly and asking about their preferred language for our conversation.""",
         )
 
 
@@ -122,15 +60,29 @@ def prewarm(proc: JobProcess):
 async def entrypoint(ctx: JobContext):
     ctx.log_context_fields = {"room": ctx.room.name}
     
-    # Simple configuration that should work
+    # Create Google Gemini LLM instance
+    try:
+        gemini_llm = google.LLM(model="gemini-2.5-flash")
+        logger.info("✅ Google Gemini 2.5 Flash initialized successfully")
+    except Exception as e:
+        logger.error(f"❌ Failed to initialize Gemini LLM: {e}")
+        # Fallback to Gemini 1.5 Flash
+        try:
+            gemini_llm = google.LLM(model="gemini-1.5-flash")
+            logger.info("✅ Google Gemini 1.5 Flash initialized successfully (fallback)")
+        except Exception as e2:
+            logger.error(f"❌ Failed to initialize any Gemini model: {e2}")
+            raise
+    
+    # Configure session with Google Gemini and multilingual support
     session = AgentSession(
         stt=deepgram.STT(
-            model="nova-2", 
-            language="hi"  # Hindi language support - user can switch languages via voice commands
+            model="nova-3",  # Use Nova-3 for better multilingual support
+            language="multi"  # Multilingual detection
         ),
-        llm=google.LLM(model="gemini-2.5-flash"),  # Use stable Gemini Pro model
+        llm=gemini_llm,  # Use Google Gemini
         tts=murf.TTS(
-            voice="en-US-matthew", 
+            voice="en-US-matthew",  # Use working English voice for now
             style="Conversation",
             tokenizer=tokenize.basic.SentenceTokenizer(min_sentence_len=2),
             text_pacing=True
@@ -147,6 +99,9 @@ async def entrypoint(ctx: JobContext):
         metrics.log_metrics(ev.metrics)
         usage_collector.collect(ev.metrics)
     
+    # Create agent instance
+    agent_instance = DementiaCognitiveCompanion()
+    
     @session.on("user_speech")
     def _on_user_speech(event):
         logger.info(f"User speech detected: {event}")
@@ -154,6 +109,10 @@ async def entrypoint(ctx: JobContext):
     @session.on("agent_speech")
     def _on_agent_speech(event):
         logger.info(f"Agent speech: {event}")
+    
+    # For now, use the standard LLM without cognitive engine override
+    # The cognitive engine integration will be handled separately
+    logger.info("Using standard Gemini LLM (cognitive engine integration disabled for stability)")
 
     async def log_usage():
         summary = usage_collector.get_summary()
@@ -162,7 +121,7 @@ async def entrypoint(ctx: JobContext):
     ctx.add_shutdown_callback(log_usage)
 
     await session.start(
-        agent=DementiaCognitiveCompanion(),
+        agent=agent_instance,
         room=ctx.room,
         room_input_options=RoomInputOptions(
             noise_cancellation=noise_cancellation.BVC(),

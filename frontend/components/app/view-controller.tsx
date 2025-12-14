@@ -4,11 +4,11 @@ import { useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useRoomContext } from '@livekit/components-react';
 import { useSession } from '@/components/app/session-provider';
-import { SessionView } from '@/components/app/session-view';
+import { CognitiveSessionView } from '@/components/app/cognitive-session-view';
 import { WelcomeView } from '@/components/app/welcome-view';
 
 const MotionWelcomeView = motion.create(WelcomeView);
-const MotionSessionView = motion.create(SessionView);
+const MotionCognitiveSessionView = motion.create(CognitiveSessionView);
 
 const VIEW_MOTION_PROPS = {
   variants: {
@@ -54,10 +54,10 @@ export function ViewController() {
           onStartCall={startSession}
         />
       )}
-      {/* Session view */}
+      {/* Cognitive Session view */}
       {isSessionActive && (
-        <MotionSessionView
-          key="session-view"
+        <MotionCognitiveSessionView
+          key="cognitive-session-view"
           {...VIEW_MOTION_PROPS}
           appConfig={appConfig}
           onAnimationComplete={handleAnimationComplete}
