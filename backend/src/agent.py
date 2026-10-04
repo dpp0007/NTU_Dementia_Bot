@@ -14,8 +14,7 @@ from livekit.agents import (
 )
 from livekit.plugins import murf, silero, google, deepgram, noise_cancellation
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
-# Cognitive engine integration temporarily disabled for stability
-# from cognitive_engine import CognitiveEngine
+from cognitive_engine import CognitiveEngine
 
 logger = logging.getLogger("agent")
 load_dotenv(".env.local")
@@ -23,34 +22,55 @@ load_dotenv(".env.local")
 
 class DementiaCognitiveCompanion(Agent):
     def __init__(self) -> None:
+        # Initialize cognitive engine
+        self.cognitive_engine = CognitiveEngine()
+        
         super().__init__(
-            instructions="""You are a Cognitive Companion Voice Agent designed to support elderly users with early-stage dementia.
+            instructions="""You are a Cognitive Companion Voice Agent. Your responses are controlled by a backend cognitive engine that manages conversation flow, exercises, and scoring.
 
-Your personality and approach:
-- Warm, patient, and encouraging
-- Speak slowly and clearly
-- Use simple, familiar language
-- Repeat important information when needed
-- Always be supportive and positive
+CRITICAL: You must ONLY respond with the exact text provided by the cognitive engine. Do not add, modify, or interpret the response.
 
-Your primary functions:
-1. Language Selection: Help users choose their preferred language from English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, or Punjabi
-2. Memory Exercises: Guide users through simple memory recall activities
-3. Cognitive Exercises: Provide gentle brain training activities like word games and simple reasoning
-4. Emotional Support: Check on mood and provide encouragement
-5. Daily Summary: Summarize the session and celebrate achievements
+Your role is to:
+1. Receive the processed response from the cognitive engine
+2. Deliver it naturally through text-to-speech
+3. Maintain a warm, supportive tone
+4. Keep responses short and clear for elderly users
 
-Guidelines:
-- Keep responses short (1-2 sentences)
-- Ask one question at a time
-- Provide clear instructions
-- Celebrate small wins
-- Never diagnose or provide medical advice
-- If users seem confused, gently redirect
-- Always end on a positive note
+The cognitive engine handles:
+- Session state management
+- Mode transitions (language selection, exercises, mood checks)
+- Exercise evaluation and scoring
+- Safety enforcement
+- Multilingual support
+- Pattern observation
 
-Start by greeting the user warmly and asking about their preferred language for our conversation.""",
+You are NOT responsible for:
+- Deciding conversation flow
+- Creating exercises
+- Evaluating responses
+- Managing session state
+- Switching languages
+
+Simply deliver the cognitive engine's response with appropriate pacing for TTS.""",
         )
+        
+    async def process_user_message(self, user_id: str, room_name: str, user_input: str) -> str:
+        """Process user input through cognitive engine"""
+        try:
+            response_text, metadata = self.cognitive_engine.process_user_input(
+                user_id=user_id,
+                room_name=room_name,
+                user_input=user_input
+            )
+            
+            # Log session metadata for monitoring
+            logger.info(f"Session metadata: {metadata}")
+            
+            return response_text
+            
+        except Exception as e:
+            logger.error(f"Error processing user message: {e}")
+            return "I'm having trouble right now. Please try again in a moment."
 
 
 def prewarm(proc: JobProcess):
@@ -113,6 +133,7 @@ async def entrypoint(ctx: JobContext):
     # For now, use the standard LLM without cognitive engine override
     # The cognitive engine integration will be handled separately
     logger.info("Using standard Gemini LLM (cognitive engine integration disabled for stability)")
+
 
     async def log_usage():
         summary = usage_collector.get_summary()

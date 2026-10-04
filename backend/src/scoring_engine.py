@@ -3,8 +3,14 @@ Scoring Engine - Computes performance metrics and tracks trends
 """
 import time
 import logging
+import sys
+import os
 from typing import Dict, List, Any, Tuple
 from datetime import datetime, timedelta
+
+# Add the src directory to Python path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from cognitive_session import CognitiveSession, ExerciseResult
 
 logger = logging.getLogger("scoring_engine")

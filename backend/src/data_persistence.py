@@ -4,8 +4,13 @@ Data Persistence Layer - Handles session storage and retrieval
 import json
 import os
 import logging
+import sys
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
+
+# Add the src directory to Python path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from cognitive_session import CognitiveSession
 
 logger = logging.getLogger("data_persistence")

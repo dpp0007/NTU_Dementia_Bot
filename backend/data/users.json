@@ -71,11 +71,21 @@
   },
   "test_user": {
     "user_id": "test_user",
-    "total_sessions": 5,
+    "total_sessions": 9,
     "total_exercises": 0,
     "preferred_language": "en-US",
     "current_difficulty": "easy",
-    "last_session_date": "2025-12-13T14:49:50.466991",
+    "last_session_date": "2025-12-14T15:10:29.380640",
+    "average_score": 0.0,
+    "session_streak": 2
+  },
+  "test_user2": {
+    "user_id": "test_user2",
+    "total_sessions": 2,
+    "total_exercises": 0,
+    "preferred_language": "en-US",
+    "current_difficulty": "easy",
+    "last_session_date": "2025-12-14T15:10:05.447815",
     "average_score": 0.0,
     "session_streak": 1
   }

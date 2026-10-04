@@ -4,7 +4,13 @@ Main integration layer that connects all cognitive components
 """
 import logging
 import time
+import sys
+import os
 from typing import Dict, Any, Tuple, Optional, List
+
+# Add the src directory to Python path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from cognitive_session import CognitiveSession, CognitiveMode, ModeStep
 from mode_controller import ModeController
 from scoring_engine import ScoringEngine

@@ -83,7 +83,7 @@ class CognitiveSession:
         # Conversation State
         self.current_mode = CognitiveMode.LANGUAGE_SELECTION
         self.current_step = ModeStep.GREETING
-        self.language = "en"  # Default to English
+        self.language = "en-US"  # Default to English
         self.language_confirmed = False
         
         # Exercise State

@@ -3,7 +3,13 @@ Mode Controller - Enforces structured conversation flows
 Controls conversation progression and prevents mode mixing
 """
 import logging
+import sys
+import os
 from typing import Dict, Any, Tuple, Optional
+
+# Add the src directory to Python path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from cognitive_session import CognitiveSession, CognitiveMode, ModeStep
 from multilingual_exercises import MultilingualExerciseManager, IndianLanguage
 
@@ -53,12 +59,12 @@ class ModeController:
     def _handle_language_selection(self, session: CognitiveSession, user_input: str) -> Tuple[str, bool]:
         """Handle language selection flow"""
         if session.current_step == ModeStep.GREETING:
-            session.current_step = ModeStep.LANGUAGE_PROMPT
-            return ("Hello! I am your Cognitive Companion. I'm here to help you with gentle brain exercises.", False)
+            session.current_step = ModeStep.LANGUAGE_CONFIRM
+            return ("Hello! I am your Cognitive Companion. I'm here to help you with gentle brain exercises. I can speak with you in English, or if you prefer, I also speak Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, and Punjabi. Which language would you like to use?", True)
         
         elif session.current_step == ModeStep.LANGUAGE_PROMPT:
             session.current_step = ModeStep.LANGUAGE_CONFIRM
-            return ("Please choose your preferred language: Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, or English.", True)
+            return ("I can speak with you in English, or if you prefer, I also speak Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, and Punjabi. Which language would you like to use?", True)
         
         elif session.current_step == ModeStep.LANGUAGE_CONFIRM:
             # Parse language choice
@@ -66,7 +72,7 @@ class ModeController:
             session.language = detected_language
             session.language_confirmed = True
             
-            # Transition to mode selection
+            # Transition to mode selection - ask what they want to do
             session.current_mode = CognitiveMode.COGNITIVE_EXERCISE  # Start with exercises
             session.current_step = ModeStep.EXERCISE_INTRO
             
@@ -224,6 +230,12 @@ class ModeController:
         """Parse user's language choice"""
         user_lower = user_input.lower()
         
+        # Check for explicit English responses first
+        english_indicators = ["english", "continue", "yes", "ok", "okay", "sure", "fine", "good"]
+        if any(indicator in user_lower for indicator in english_indicators):
+            return "en-US"
+        
+        # Check for other languages
         for lang_name, lang_code in self.language_map.items():
             if lang_name in user_lower:
                 return lang_code

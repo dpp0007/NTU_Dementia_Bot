@@ -173,5 +173,51 @@
     "pattern_summary": {
       "status": "insufficient_data"
     }
+  },
+  "0e750d7b-2ef1-4508-97e0-20ec40388513": {
+    "session_id": "0e750d7b-2ef1-4508-97e0-20ec40388513",
+    "user_id": "test_user",
+    "start_time": "2025-12-14T15:10:29.194826",
+    "current_mode": "cognitive_exercise",
+    "current_step": "exercise_instruction",
+    "language": "en-US",
+    "exercise_count": 0,
+    "session_scores": [],
+    "response_times": [
+      0.000104,
+      5.2e-05,
+      0.090169,
+      0.068608
+    ],
+    "current_difficulty": "easy",
+    "session_duration_minutes": 0.002647183333333333,
+    "pattern_summary": {
+      "average_response_length": 2.3333333333333335,
+      "recent_response_length": 2.3333333333333335,
+      "response_trend": "stable",
+      "hesitation_frequency": 0.0,
+      "confusion_indicators": 1,
+      "repetition_count": 0,
+      "session_engagement": "moderate"
+    }
+  },
+  "97f2e8f9-05a4-443e-9dfe-a5358b8d7d52": {
+    "session_id": "97f2e8f9-05a4-443e-9dfe-a5358b8d7d52",
+    "user_id": "test_user2",
+    "start_time": "2025-12-14T15:10:05.351042",
+    "current_mode": "language_selection",
+    "current_step": "language_confirm",
+    "language": "en-US",
+    "exercise_count": 0,
+    "session_scores": [],
+    "response_times": [
+      2e-05,
+      0.071597
+    ],
+    "current_difficulty": "easy",
+    "session_duration_minutes": 0.0011936333333333333,
+    "pattern_summary": {
+      "status": "insufficient_data"
+    }
   }
 }
